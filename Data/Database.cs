@@ -34,6 +34,32 @@ namespace Дипломочка
                     command.ExecuteNonQuery();
                 }
 
+                // Создание таблицы категорий
+                string categoriesSql = @"
+                CREATE TABLE IF NOT EXISTS Categories
+                (
+                Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                Name TEXT NOT NULL UNIQUE
+                )";
+
+                using (var command = new SqliteCommand(categoriesSql, connection))
+                {
+                    command.ExecuteNonQuery();
+                }
+
+                // Перенос существующих категорий
+                string migrateSql = @"
+                INSERT OR IGNORE INTO Categories (Name)
+                SELECT DISTINCT TRIM(Category)
+                FROM Products
+                WHERE Category IS NOT NULL
+                AND TRIM(Category) != ''";
+
+                using (var command = new SqliteCommand(migrateSql, connection))
+                {
+                    command.ExecuteNonQuery();
+                }
+
                 string operationsSql = @"
             CREATE TABLE IF NOT EXISTS Operations
             (

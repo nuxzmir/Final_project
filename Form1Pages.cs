@@ -13,6 +13,7 @@ namespace Дипломочка
         {
             panelMain.Visible = true;
             panelProducts.Visible = false;
+            panelCategories.Visible = false;
             panelIncome.Visible = false;
             panelExpense.Visible = false;
             panelHistory.Visible = false;
@@ -23,17 +24,30 @@ namespace Дипломочка
         {
             panelProducts.Visible = true;
             panelMain.Visible = false;
+            panelCategories.Visible = false;
             panelIncome.Visible = false;
             panelExpense.Visible = false;
             panelHistory.Visible = false;
 
             LoadDashboardProducts();
         }
+        private void ShowCategoriesPage()
+        {
+            panelCategories.Visible = true;
+            panelMain.Visible = false;
+            panelProducts.Visible = false;
+            panelIncome.Visible = false;
+            panelExpense.Visible = false;
+            panelHistory.Visible = false;
+
+            LoadCategories();
+        }
         private void ShowIncomePage()
         {
             panelIncome.Visible = true;
             panelMain.Visible = false;
             panelProducts.Visible = false;
+            panelCategories.Visible = false;
             panelExpense.Visible = false;
             panelHistory.Visible = false;
 
@@ -44,6 +58,7 @@ namespace Дипломочка
             panelExpense.Visible = true;
             panelMain.Visible = false;
             panelProducts.Visible = false;
+            panelCategories.Visible = false;
             panelIncome.Visible = false;
             panelHistory.Visible = false;
 
@@ -54,6 +69,7 @@ namespace Дипломочка
             panelHistory.Visible = true;
             panelMain.Visible = false;
             panelProducts.Visible = false;
+            panelCategories.Visible = false;
             panelIncome.Visible = false;
             panelExpense.Visible = false;
 

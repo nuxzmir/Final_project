@@ -418,5 +418,78 @@ namespace Дипломочка
         {
 
         }
+
+        private void btnCategories_Click(object sender, EventArgs e)
+        {
+            ShowCategoriesPage();
+        }
+
+        private void btnAddCategory_Click(object sender, EventArgs e)
+        {
+            string categoryName = Microsoft.VisualBasic.Interaction.InputBox(
+                "Enter category name:",
+                "Add Category"
+            );
+
+            if (string.IsNullOrWhiteSpace(categoryName))
+                return;
+
+            try
+            {
+                Database database = new Database();
+                database.AddCategory(categoryName);
+
+                LoadCategories();
+
+                MessageBox.Show("Category added successfully!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
+        private void btnDeleteCategory_Click(object sender, EventArgs e)
+        {
+            if (dgvCategories.CurrentRow == null)
+            {
+                MessageBox.Show("Please select a category.");
+                return;
+            }
+
+            int categoryId = Convert.ToInt32(
+                dgvCategories.CurrentRow.Cells["Id"].Value
+            );
+
+            string categoryName = dgvCategories.CurrentRow.Cells["Name"].Value.ToString();
+
+            DialogResult result = MessageBox.Show(
+                $"Are you sure you want to delete '{categoryName}'?",
+                "Confirm Delete",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (result != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Database database = new Database();
+                database.DeleteCategory(categoryId);
+
+                LoadCategories();
+
+                MessageBox.Show("Category deleted successfully!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
     }
 }

@@ -179,5 +179,37 @@ namespace Дипломочка
             if (dgvHistory.Columns.Contains("OperationDate"))
                 dgvHistory.Columns["OperationDate"].HeaderText = "Date";
         }
+
+
+
+        private void LoadCategories()
+        {
+            Database database = new Database();
+
+            var categories = database.GetCategoriesStatistics();
+
+            dgvCategories.Rows.Clear();
+            dgvCategories.Columns.Clear();
+
+            dgvCategories.Columns.Add("Id", "ID");
+            dgvCategories.Columns.Add("Name", "Category Name");
+            dgvCategories.Columns.Add("ProductCount", "Products Count");
+            dgvCategories.Columns.Add("TotalValue", "Total Value");
+
+            foreach (var category in categories)
+            {
+                dgvCategories.Rows.Add(
+                    category.Id,
+                    category.Name,
+                    category.ProductCount,
+                    category.TotalValue.ToString("N2")
+                );
+            }
+
+            dgvCategories.Columns["Id"].Visible = false;
+        }
+
+
+
     }
 }

@@ -97,6 +97,10 @@
             panelHistory = new Panel();
             dgvHistory = new DataGridView();
             lblHistory = new Label();
+            panelCategories = new Panel();
+            btnAddCategory = new Button();
+            dgvCategories = new DataGridView();
+            btnDeleteCategory = new Button();
             panelMenu.SuspendLayout();
             panelMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOperations).BeginInit();
@@ -114,6 +118,8 @@
             ((System.ComponentModel.ISupportInitialize)numExpenseQuantity).BeginInit();
             panelHistory.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHistory).BeginInit();
+            panelCategories.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
             SuspendLayout();
             // 
             // panelMenu
@@ -193,8 +199,9 @@
             btnCategories.Name = "btnCategories";
             btnCategories.Size = new Size(233, 52);
             btnCategories.TabIndex = 3;
-            btnCategories.Text = "🗂 Categories (X)";
+            btnCategories.Text = "🗂 Categories";
             btnCategories.UseVisualStyleBackColor = false;
+            btnCategories.Click += btnCategories_Click;
             // 
             // btnProducts
             // 
@@ -930,17 +937,66 @@
             lblHistory.TabIndex = 0;
             lblHistory.Text = "History";
             // 
+            // panelCategories
+            // 
+            panelCategories.BackColor = SystemColors.Control;
+            panelCategories.Controls.Add(btnDeleteCategory);
+            panelCategories.Controls.Add(btnAddCategory);
+            panelCategories.Controls.Add(dgvCategories);
+            panelCategories.Location = new Point(281, 14);
+            panelCategories.Name = "panelCategories";
+            panelCategories.Size = new Size(1611, 1015);
+            panelCategories.TabIndex = 7;
+            panelCategories.Visible = false;
+            // 
+            // btnAddCategory
+            // 
+            btnAddCategory.Font = new Font("Avignon Pro", 47.9999924F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAddCategory.Location = new Point(20, 879);
+            btnAddCategory.Name = "btnAddCategory";
+            btnAddCategory.Size = new Size(543, 113);
+            btnAddCategory.TabIndex = 1;
+            btnAddCategory.Text = "Add Category";
+            btnAddCategory.UseVisualStyleBackColor = true;
+            btnAddCategory.Click += btnAddCategory_Click;
+            // 
+            // dgvCategories
+            // 
+            dgvCategories.AllowUserToAddRows = false;
+            dgvCategories.AllowUserToDeleteRows = false;
+            dgvCategories.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvCategories.Location = new Point(20, 14);
+            dgvCategories.MultiSelect = false;
+            dgvCategories.Name = "dgvCategories";
+            dgvCategories.ReadOnly = true;
+            dgvCategories.RowHeadersVisible = false;
+            dgvCategories.Size = new Size(1566, 843);
+            dgvCategories.TabIndex = 0;
+            // 
+            // btnDeleteCategory
+            // 
+            btnDeleteCategory.Font = new Font("Avignon Pro", 47.9999924F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnDeleteCategory.Location = new Point(591, 879);
+            btnDeleteCategory.Name = "btnDeleteCategory";
+            btnDeleteCategory.Size = new Size(543, 113);
+            btnDeleteCategory.TabIndex = 2;
+            btnDeleteCategory.Text = "Delete Category";
+            btnDeleteCategory.UseVisualStyleBackColor = true;
+            btnDeleteCategory.Click += btnDeleteCategory_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.ActiveCaption;
             ClientSize = new Size(1904, 1041);
+            Controls.Add(panelCategories);
+            Controls.Add(panelHistory);
             Controls.Add(panelProducts);
             Controls.Add(panelMain);
             Controls.Add(panelIncome);
             Controls.Add(panelExpense);
-            Controls.Add(panelHistory);
             Controls.Add(panelMenu);
             Controls.Add(lblLogo);
             FormBorderStyle = FormBorderStyle.FixedSingle;
@@ -978,6 +1034,8 @@
             panelHistory.ResumeLayout(false);
             panelHistory.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvHistory).EndInit();
+            panelCategories.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit();
             ResumeLayout(false);
             PerformLayout();
 
@@ -1053,6 +1111,10 @@
         private Panel panelHistory;
         private DataGridView dgvHistory;
         private Label lblHistory;
+        private Panel panelCategories;
+        private DataGridView dgvCategories;
+        private Button btnAddCategory;
+        private Button btnDeleteCategory;
     }
 }
 
